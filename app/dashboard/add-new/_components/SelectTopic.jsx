@@ -10,8 +10,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-export default function SelectTopic() {
+export default function SelectTopic({ onUserSelect }) {
   const [selectedValue, setSelectedValue] = useState("");
+
   const options = [
     "Custom Prompt",
     "Random AI Story",
@@ -25,7 +26,12 @@ export default function SelectTopic() {
     <div>
       <h2 className="font-bold text-xl text-primary">Content</h2>
       <p className="text-gray-600"> What is the topic of the video?</p>
-      <Select onValueChange={(value) => setSelectedValue(value)}>
+      <Select
+        onValueChange={(value) => {
+          setSelectedValue(value);
+          value !== "Custom Prompt" && onUserSelect("topic", value);
+        }}
+      >
         <SelectTrigger className="w-full p-6 mt-2 text-lg">
           <SelectValue placeholder="Content Type" />
         </SelectTrigger>
@@ -40,6 +46,9 @@ export default function SelectTopic() {
         </SelectContent>
         {selectedValue === "Custom Prompt" && (
           <Textarea
+            onChange={(e) => {
+              onUserSelect("topic", e.target.value);
+            }}
             placeholder="Enter your custom prompt based the topic you want to generate video"
             className="mt-2"
           />
