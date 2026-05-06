@@ -2,7 +2,7 @@
 
 import { generateWithGemini } from "./providers/gemini";
 import { generateWithOpenAI } from "./providers/openai";
-
+import { generateWithOpenRouter } from "./providers/openrouter";
 export async function generateAIContent(
   prompt,
   {
@@ -17,6 +17,8 @@ export async function generateAIContent(
 
     case "gemini":
       return generateWithGemini(prompt, retries, timeoutMs);
+    case "openrouter":
+      return generateWithOpenRouter(prompt, retries, timeoutMs);
 
     default:
       throw new Error(`Unsupported provider: ${provider}`);

@@ -31,13 +31,13 @@ export default function AddNew() {
         formData.topic +
         " along with AI image prompt in " +
         formData.selectedStyle +
-        " format for each scene and give me result in JSON format with imagePrompt and ContextText as field. No plain Text.";
+        " format for each scene and give me result in JSON format with imagePrompt and ContextText as field. No plain Text.Return ONLY valid JSON.Do NOT wrap in markdown.Do NOT use ```json.";
 
       console.log("prompt", prompt);
 
       const res = await axios.post("/api/get-video-script", {
         prompt,
-        provider: "openai",
+        provider: "openrouter",
       });
 
       console.log(res.data);

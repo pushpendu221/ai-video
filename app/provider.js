@@ -7,7 +7,6 @@ import React, { useEffect } from "react";
 
 export default function Provider({ children }) {
   const { user } = useUser();
-  console.log(user);
   useEffect(() => {
     user && isNewUser();
   }, [user]);
